@@ -1,6 +1,6 @@
 # AIB 2026 Manchester Germany · UK · France Travel Handbook
 
-這是 AIB 2026 Manchester 行程網站的 GitHub Pages 版本，主段是曼徹斯特會議，後面接倫敦、巴黎與法蘭克福轉機安排。
+這是 AIB 2026 Manchester 行程網站的 GitHub Pages 版本。旅程先在法蘭克福轉機停留，再到曼徹斯特參加會議，後段前往倫敦與巴黎。
 
 公開版只保留行程、交通、住宿、文件種類和費用整理，不會上傳敏感資料，例如 PDF 正本、ETA 編號、電子郵件、付款資訊、訂位代碼或信用卡資料。
 

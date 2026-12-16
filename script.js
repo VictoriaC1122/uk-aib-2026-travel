@@ -204,11 +204,11 @@ const interfaceCopy = {
     closePreferences: "關閉設定",
     handbookTabs: "旅遊手冊分頁",
     skipToContent: "跳到主要內容",
-    tripStatus: "旅程狀態",
+    tripStatus: "出發前確認",
     confirmedSessions: "兩場發表已確認",
     openStatus: "查看兩場發表",
     conferencePlan: "查看 AIB 會議",
-    currentCard: "目前查看",
+    currentCard: "目前行程",
     translationCoverage: "完整資料以中文版為準；英文、法文與德文版翻譯介面，地名保留原文。"
   },
   en: {
@@ -884,8 +884,8 @@ function renderHero(pageId) {
         `).join("")}
       </div>
       <div class="hero-booking-status">
-        <span>${escapeHtml(t({ zh: "目前狀態", en: "Current status", fr: "État actuel", de: "Aktueller Stand" }))}</span>
-        <strong>${escapeHtml(t({ zh: "主段已定，後段細節持續補齊", en: "Core route confirmed; later details still being filled in", fr: "Le parcours principal est confirmé; les derniers détails restent à compléter", de: "Die Hauptroute steht; letzte Details werden noch ergänzt" }))}</strong>
+        <span>${escapeHtml(t({ zh: "還要處理", en: "Still to arrange", fr: "À organiser", de: "Noch zu klären" }))}</span>
+        <strong>${escapeHtml(t({ zh: "Eurostar 尚未訂；7/4 住宿重疊待決定", en: "Eurostar is not booked; the 4 July hotel overlap still needs a decision", fr: "L’Eurostar n’est pas réservé; le chevauchement d’hôtel du 4 juillet reste à décider", de: "Eurostar ist noch nicht gebucht; die Hotelüberschneidung am 4. Juli ist noch offen" }))}</strong>
       </div>
       <p class="hero-summary-note">${escapeHtml(t({
         zh: "四段住宿已確認。Eurostar 班次與 7/10 離開 Pullman 的時間還要補上。",
@@ -1518,28 +1518,41 @@ function renderHomeFlightsPanel() {
   return `
     <section class="home-tab-panel-block">
       ${renderHomeSectionIntro(
-        state.lang !== "zh" ? "Flights" : "機票",
-        state.lang !== "zh" ? "Five flight segments from Taipei and back." : "五段航班與轉機順序。",
-        state.lang !== "zh" ? "The China Airlines ticket has four segments; AF1068 is booked separately." : "華航主票含四段，AF1068 另外購買。"
+        state.lang !== "zh" ? "Transport" : "交通",
+        state.lang !== "zh" ? "Flights and rail, in travel order." : "飛機與火車，照日期排好。",
+        state.lang !== "zh" ? "The international flights are confirmed. Eurostar still needs to be booked." : "國際航班已確認；Eurostar 還沒訂。"
       )}
       <div class="route-ledger">
         <article class="route-ledger-entry">
-          <span class="section-label">${state.lang !== "zh" ? "Outbound" : "去程"}</span>
+          <span class="section-label">${state.lang !== "zh" ? "29–30 June · Outbound" : "6/29–6/30｜去程"}</span>
           <h3>TPE → FRA → MAN</h3>
-          <p>${state.lang !== "zh" ? "The first two legs are CI 0061 and LH 0946." : "主票前兩段是 CI 0061 和 LH 0946。"} </p>
+          <p>${state.lang !== "zh" ? "CI 0061 and LH 0946, with a daytime stop in Frankfurt." : "CI 0061 接 LH 0946；法蘭克福轉機時進市區半天。"} </p>
         </article>
         <article class="route-ledger-entry">
-          <span class="section-label">${state.lang !== "zh" ? "Europe segment" : "歐洲段"}</span>
+          <span class="section-label">${state.lang !== "zh" ? "4 July · Rail" : "7/4｜英國火車"}</span>
+          <h3>Manchester → London</h3>
+          <p>${state.lang !== "zh" ? "Take Avanti West Coast to London Euston. Allow extra time for luggage." : "搭 Avanti West Coast 到 London Euston。帶行李時不要把轉車時間抓太緊。"} </p>
+        </article>
+        <article class="route-ledger-entry">
+          <span class="section-label">${state.lang !== "zh" ? "7 July · Eurostar" : "7/7｜Eurostar"}</span>
+          <h3>London → Paris</h3>
+          <p>${state.lang !== "zh" ? "Depart from St Pancras. Arrive 75–90 minutes early for security and passport control." : "從 St Pancras 出發。安檢和護照查驗要留時間，建議提前 75–90 分鐘到。"} </p>
+        </article>
+        <article class="route-ledger-entry">
+          <span class="section-label">${state.lang !== "zh" ? "11 July · Europe segment" : "7/11｜巴黎回曼徹斯特"}</span>
           <h3>CDG → MAN</h3>
           <p>${state.lang !== "zh" ? "AF1068 leaves CDG Terminal 2E at 12:50 and reaches Manchester at 13:25." : "AF1068 12:50 從戴高樂 2E 出發，13:25 抵達曼徹斯特。"} </p>
         </article>
         <article class="route-ledger-entry">
-          <span class="section-label">${state.lang !== "zh" ? "Homebound" : "回程"}</span>
+          <span class="section-label">${state.lang !== "zh" ? "11–12 July · Homebound" : "7/11–7/12｜回程"}</span>
           <h3>MAN → LHR → TPE</h3>
           <p>${state.lang !== "zh" ? "The last two legs are BA 1371 and CI 0082." : "主票後兩段是 BA 1371 和 CI 0082。"} </p>
         </article>
       </div>
-      <a class="text-link-button" href="./flights.html">${state.lang !== "zh" ? "Open the full flight page" : "查看完整機票頁"}</a>
+      <div class="hero-actions">
+        <a class="text-link-button" href="./flights.html">${state.lang !== "zh" ? "Open flight details" : "查看航班細節"}</a>
+        <a class="text-link-button" href="./transport.html">${state.lang !== "zh" ? "Open rail and local transport" : "查看火車與市內交通"}</a>
+      </div>
     </section>
   `;
 }
@@ -1548,9 +1561,9 @@ function renderHomeInfoPanel() {
   return `
     <section class="home-tab-panel-block">
       ${renderHomeSectionIntro(
-        state.lang !== "zh" ? "Info" : "資訊",
-        state.lang !== "zh" ? "Conference, transfers, packing, and airport timing." : "會議、轉乘、行李與機場時間。",
-        state.lang !== "zh" ? "Use these notes before leaving the hotel or airport." : "離開飯店或機場前，核對這一頁。"
+        state.lang !== "zh" ? "Conference" : "會議",
+        state.lang !== "zh" ? "Both presentations, venue routes, and what to bring." : "兩場發表、會場路線與要帶的資料。",
+        state.lang !== "zh" ? "Keep the presentation days clear and leave the hotel early." : "發表當天不排遠的行程，從飯店提早出門。"
       )}
       <div class="info-ledger">
         <section class="info-ledger-block">
@@ -1652,23 +1665,6 @@ function renderHomeVisaPanel() {
   `;
 }
 
-function renderHomeEnglishPanel() {
-  return `
-    <section class="home-tab-panel-block english-overview-panel">
-      ${renderHomeSectionIntro(
-        "English Overview",
-        "AIB 2026 Manchester · Germany, UK, and France",
-        "Dates, cities, presentation sessions, hotels, and transfers in English."
-      )}
-      <p>After the Frankfurt layover, the trip continues to Manchester for AIB 2026 and two confirmed presentations. London follows on 4 July, then Eurostar to Paris on 7 July.</p>
-      <p>The hotels are INNSiDE Manchester, Riu Plaza London The Westminster, Pullman Paris Tour Eiffel, and Novotel Paris CDG Airport.</p>
-      <div class="snapshot-timeline handbook-home-timeline english">
-        ${homeJourneyTimeline.map(renderHandbookTimelineEntry).join("")}
-      </div>
-    </section>
-  `;
-}
-
 function renderHome() {
   return `
     ${renderQuickNav("home")}
@@ -1707,9 +1703,6 @@ function renderHome() {
       </section>
       <section class="home-tab-panel" id="visa" data-home-panel="visa" role="tabpanel" aria-labelledby="home-tab-visa" aria-hidden="true" hidden>
         ${renderHomeVisaPanel()}
-      </section>
-      <section class="home-tab-panel" id="en" data-home-panel="en" role="tabpanel" aria-labelledby="home-tab-en" aria-hidden="true" hidden>
-        ${renderHomeEnglishPanel()}
       </section>
     </div>
   `;
@@ -3328,8 +3321,7 @@ function openHashTarget(hash) {
   if (!targetId) return;
   const target = document.getElementById(targetId);
   if (!target) return;
-  const details = target.querySelector("details");
-  if (details) details.setAttribute("open", "open");
+  if (target instanceof HTMLDetailsElement) target.open = true;
 }
 
 function wireHashDrivenSections() {
@@ -3458,8 +3450,7 @@ document.addEventListener("click", (event) => {
   const target = document.querySelector(link.getAttribute("href"));
   if (!target) return;
   event.preventDefault();
-  const details = target.querySelector("details");
-  if (details) details.setAttribute("open", "open");
+  if (target instanceof HTMLDetailsElement) target.open = true;
   history.replaceState(null, "", link.getAttribute("href"));
   target.scrollIntoView({ behavior: "smooth", block: "start" });
 });

@@ -942,14 +942,13 @@ const dashboardData = {
 
 const homeSectionTabs = [
   { id: "overview", label: { zh: "總覽", en: "Overview", fr: "Aperçu", de: "Überblick" } },
-  { id: "itinerary", label: { zh: "行程", en: "Itinerary", fr: "Programme", de: "Reiseplan" } },
+  { id: "itinerary", label: { zh: "每日行程", en: "Itinerary", fr: "Programme", de: "Reiseplan" } },
   { id: "hotels", label: { zh: "住宿", en: "Hotels", fr: "Hôtels", de: "Hotels" } },
-  { id: "links", label: { zh: "連結", en: "Links", fr: "Liens", de: "Links" } },
-  { id: "flights", label: { zh: "機票", en: "Flights", fr: "Vols", de: "Flüge" } },
-  { id: "info", label: { zh: "資訊", en: "Info", fr: "Infos", de: "Infos" } },
-  { id: "budget", label: { zh: "預算", en: "Budget", fr: "Budget", de: "Budget" } },
-  { id: "visa", label: { zh: "簽證", en: "Visa", fr: "Visa", de: "Visa" } },
-  { id: "en", label: { zh: "EN", en: "EN", fr: "EN", de: "EN" } }
+  { id: "flights", label: { zh: "交通", en: "Transport", fr: "Transports", de: "Verkehr" } },
+  { id: "info", label: { zh: "會議", en: "Conference", fr: "Conférence", de: "Konferenz" } },
+  { id: "budget", label: { zh: "費用", en: "Costs", fr: "Dépenses", de: "Kosten" } },
+  { id: "visa", label: { zh: "備忘", en: "Notes", fr: "Notes", de: "Notizen" } },
+  { id: "links", label: { zh: "資料", en: "Resources", fr: "Ressources", de: "Unterlagen" } }
 ];
 
 const handbookContents = [
