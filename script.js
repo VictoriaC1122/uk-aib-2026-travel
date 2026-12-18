@@ -506,7 +506,6 @@ function renderChecklistBoard() {
               return `
                 <label class="checklist-item${checked ? " checked" : ""}">
                   <input type="checkbox" data-checklist-id="${escapeHtml(item.id)}" ${checked ? "checked" : ""} />
-                  <span class="checkmark" aria-hidden="true"></span>
                   <span class="checklist-text">${escapeHtml(t(item.text))}</span>
                 </label>
               `;
@@ -537,6 +536,7 @@ function renderBudgetCards(rows) {
             <div><span>USD</span><strong>${escapeHtml((row.amounts && row.amounts.USD) || "-")}</strong></div>
           </div>
           <p>${escapeHtml(t(row.notes))}</p>
+          <small>${state.lang === "zh" ? "憑證" : "Proof"} · ${escapeHtml(t(row.proof))}</small>
         </article>
       `).join("")}
     </div>
@@ -659,11 +659,14 @@ function renderChrome() {
 }
 
 function scrollActiveMobileNavIntoView() {
-  const active = document.querySelector(".main-nav .nav-item.active, .bottom-nav .bottom-nav-item.active");
-  if (!active || window.matchMedia("(min-width: 761px)").matches) return;
-  requestAnimationFrame(() => {
-    active.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-  });
+  const active = document.querySelector(".main-nav .nav-item.active");
+  if (active) centerNavItem(active, active.parentElement);
+}
+
+function centerNavItem(item, container) {
+  if (!container || container.scrollWidth <= container.clientWidth) return;
+  const offset = item.getBoundingClientRect().left - container.getBoundingClientRect().left;
+  container.scrollLeft += offset + (item.offsetWidth - container.clientWidth) / 2;
 }
 
 const localeTextOverrides = {
@@ -873,33 +876,11 @@ function renderHero(pageId) {
   const homePage = pageId === "home";
   const heroTitle = escapeHtml(t(hero.title)).replace("\n", "<br />");
   if (homePage) {
-    const sessionSummary = [conferenceSessions.competitive, conferenceSessions.interactive];
-    const heroStatusContent = `
-      <div class="hero-session-list">
-        ${sessionSummary.map((session) => `
-          <article class="hero-session-row">
-            <span>${escapeHtml(t(session.dateLabel))} · ${escapeHtml(t(session.label))}</span>
-            <strong>${escapeHtml(session.time)} · ${escapeHtml(session.room)}</strong>
-          </article>
-        `).join("")}
-      </div>
-      <div class="hero-booking-status">
-        <span>${escapeHtml(t({ zh: "還要處理", en: "Still to arrange", fr: "À organiser", de: "Noch zu klären" }))}</span>
-        <strong>${escapeHtml(t({ zh: "Eurostar 尚未訂；7/4 住宿重疊待決定", en: "Eurostar is not booked; the 4 July hotel overlap still needs a decision", fr: "L’Eurostar n’est pas réservé; le chevauchement d’hôtel du 4 juillet reste à décider", de: "Eurostar ist noch nicht gebucht; die Hotelüberschneidung am 4. Juli ist noch offen" }))}</strong>
-      </div>
-      <p class="hero-summary-note">${escapeHtml(t({
-        zh: "四段住宿已確認。Eurostar 班次與 7/10 離開 Pullman 的時間還要補上。",
-        en: "All four hotels are confirmed. The Eurostar service and the 10 July departure time from Pullman still need confirmation.",
-        fr: "Les quatre hôtels sont confirmés. Le train Eurostar et l’heure de départ du Pullman le 10 juillet restent à confirmer.",
-        de: "Alle vier Hotels sind bestätigt. Der Eurostar-Zug und die Abfahrtszeit vom Pullman am 10. Juli müssen noch bestätigt werden."
-      }))}</p>
-    `;
     return `
       <div class="editorial-hero mobile-dashboard-hero handbook-home-hero hero-content hero-home-shell">
         <section class="hero-home-main">
-          <p class="eyebrow">${escapeHtml(t({ zh: "AIB 會議與德英法行程", en: "AIB conference and Germany · UK · France itinerary", fr: "Conférence AIB et itinéraire Allemagne · Royaume-Uni · France", de: "AIB-Konferenz und Route durch Deutschland · Großbritannien · Frankreich" }))}</p>
-          <h1>AIB 2026 Manchester</h1>
-          <div class="hero-subtitle">${escapeHtml(t({ zh: "德英法之旅手冊", en: "Germany · UK · France", fr: "Allemagne · Royaume-Uni · France", de: "Deutschland · Großbritannien · Frankreich" }))}</div>
+          <p class="eyebrow">${escapeHtml(t({ zh: "德英法之旅　／　14 天", en: "Germany · UK · France · 14 days", fr: "Allemagne · Royaume-Uni · France · 14 jours", de: "Deutschland · Großbritannien · Frankreich · 14 Tage" }))}</p>
+          <h1>AIB 2026<br>Manchester</h1>
           <div class="hero-dates">2026 / 06 / 29 – 2026 / 07 / 12</div>
           <div class="destinations">${escapeHtml(t({ zh: "法蘭克福 • 曼徹斯特 • 倫敦 • 巴黎", en: "Frankfurt • Manchester • London • Paris", fr: "Francfort • Manchester • Londres • Paris", de: "Frankfurt • Manchester • London • Paris" }))}</div>
           <p class="hero-intro">${escapeHtml(t({
@@ -908,45 +889,25 @@ function renderHero(pageId) {
             fr: "Pendant l’escale à Francfort, passez une demi-journée en ville, puis prenez le vol pour Manchester et l’AIB. Londres est prévu le 4 juillet, Paris le 7 juillet.",
             de: "Während des Aufenthalts in Frankfurt ist ein halber Tag in der Stadt geplant, danach folgt der Flug zur AIB nach Manchester. London ist am 4. Juli, Paris am 7. Juli vorgesehen."
           }))}</p>
-          <p class="hero-serif-note">${escapeHtml(t({
-            zh: "Competitive 在 7/1，Interactive 在 7/3。兩天都不排跨區行程。",
-            en: "Competitive is on 1 July and Interactive is on 3 July. Do not plan cross-city trips on either day.",
-            fr: "La session Competitive a lieu le 1er juillet et la session Interactive le 3 juillet. Aucun long déplacement ces deux jours.",
-            de: "Competitive findet am 1. Juli statt, Interactive am 3. Juli. An beiden Tagen sind keine längeren Stadtfahrten geplant."
-          }))}</p>
           <div class="hero-actions editorial-hero-actions">
             <a class="button primary hero-action-primary" href="#itinerary" data-home-tab-jump="itinerary">${escapeHtml(t({ zh: "看每日安排", en: "Open daily itinerary", fr: "Ouvrir l’itinéraire", de: "Tagesplan öffnen" }))}</a>
             <a class="button secondary hero-action-secondary" href="#info" data-home-tab-jump="info">${escapeHtml(uiCopy("conferencePlan"))}</a>
           </div>
         </section>
-        <aside class="hero-overview-panel hero-status-desktop" aria-label="${escapeHtml(uiCopy("tripStatus"))}">
-          <div class="hero-overview-head">
-            <span>${escapeHtml(uiCopy("tripStatus"))}</span>
-            <strong>${escapeHtml(uiCopy("confirmedSessions"))}</strong>
-          </div>
-          ${heroStatusContent}
-        </aside>
-        <details class="hero-mobile-status">
-          <summary>
-            <span>${escapeHtml(uiCopy("confirmedSessions"))}</span>
-            <strong>${escapeHtml(uiCopy("openStatus"))}</strong>
-          </summary>
-          <div class="hero-mobile-status-body">${heroStatusContent}</div>
-        </details>
       </div>
     `;
   }
   const homeSectionByPage = {
     conference: "info",
     flights: "flights",
-    transport: "info",
+    transport: "flights",
     stay: "hotels",
     itinerary: "itinerary",
-    shopping: "info",
-    souvenirs: "info",
-    map: "info",
+    shopping: "links",
+    souvenirs: "links",
+    map: "links",
     budget: "budget",
-    reminders: "info",
+    reminders: "visa",
     firstTime: "visa",
     documents: "links"
   };
@@ -991,69 +952,36 @@ function renderHomeSectionIntro(label, title, body) {
   `;
 }
 
-function renderRouteLine() {
-  return `
-    <div class="handbook-route-line" aria-label="${state.lang !== "zh" ? "Travel route" : "旅程路線"}">
-      <span>Frankfurt</span>
-      <i aria-hidden="true"></i>
-      <span>Manchester</span>
-      <i aria-hidden="true"></i>
-      <span>London</span>
-      <i aria-hidden="true"></i>
-      <span>Paris</span>
-    </div>
-  `;
-}
-
 function renderHeroSummaryRows() {
   return `
     <div class="handbook-summary-panel">
       ${renderHandbookSummaryRow(state.lang !== "zh" ? "Conference" : "AIB 會議", "AIB 2026 Manchester · 6/30–7/3")}
       ${renderHandbookSummaryRow(state.lang !== "zh" ? "Confirmed stays" : "已確認住宿", "INNSiDE · Riu Westminster · Pullman · Novotel CDG")}
       ${renderHandbookSummaryRow(state.lang !== "zh" ? "Intercity route" : "跨城移動", state.lang !== "zh" ? "Manchester rail → London · Eurostar → Paris" : "曼徹斯特搭火車到倫敦 · Eurostar 到巴黎")}
-      ${renderHandbookSummaryRow(state.lang !== "zh" ? "Still to confirm" : "還要確認", state.lang !== "zh" ? "Eurostar booking · Pullman departure time" : "Eurostar 訂位 · 7/10 離開 Pullman 的時間")}
+      ${renderHandbookSummaryRow(state.lang !== "zh" ? "Still to confirm" : "還要確認", state.lang !== "zh" ? "4 July hotel overlap · Eurostar booking · Pullman departure time" : "7/4 兩地訂房重疊、Eurostar 訂位和 7/10 離開 Pullman 的時間")}
     </div>
   `;
 }
 
 function renderHomeOverviewPanel() {
   return `
-    <section class="home-tab-panel-block">
-      ${renderHomeSectionIntro(
-        state.lang !== "zh" ? "Overview" : "總覽",
-        state.lang !== "zh" ? "The whole route, before the daily details." : "四個城市，兩場發表。",
-        state.lang !== "zh"
-          ? "AIB comes first. London and Paris follow once the conference is complete."
-          : "6/30 抵達曼徹斯特，7/4 到倫敦，7/7 搭 Eurostar 去巴黎。"
-      )}
-      <div class="handbook-overview-layout compact">
-        <div class="handbook-overview-copy">
-          <p>${state.lang !== "zh" ? "Frankfurt is a short stop. Manchester is for the conference. London stays around Westminster, and Paris stays around Pullman, the Louvre, and the Right Bank." : "法蘭克福只是短停；曼徹斯特以會議為主。倫敦住 Westminster，巴黎則以 Pullman、羅浮宮和右岸為中心。"}</p>
-          ${renderRouteLine()}
-        </div>
+    <section class="session-strip">
+      <h2>${escapeHtml(uiCopy("confirmedSessions"))}</h2>
+      ${[conferenceSessions.competitive, conferenceSessions.interactive].map(session => `
+        <a href="#info" data-home-tab-jump="info">
+          <span>${escapeHtml(t(session.dateLabel))} · ${escapeHtml(t(session.label))}</span>
+          <strong>${session.time.replace("-", "–")} · ${escapeHtml(session.room)}</strong>
+        </a>`).join("")}
+    </section>
+    <section class="home-tab-panel-block journey">
+      <div>
+        <span class="section-label">2026 / 06 / 29 – 07 / 12</span>
+        <h2>${state.lang === "zh" ? "德英法行程" : "Trip overview"}</h2>
         ${renderHeroSummaryRows()}
       </div>
-    </section>
-    <section class="home-tab-panel-block">
-      ${renderHomeSectionIntro(
-        state.lang !== "zh" ? "Timeline" : "時間軸",
-        state.lang !== "zh" ? "Read the route once before opening the details." : "日期和城市",
-        state.lang !== "zh" ? "Frankfurt first, then Manchester, then London, then Paris." : "法蘭克福短停後進曼徹斯特；會議結束再到倫敦和巴黎。"
-      )}
       <div class="snapshot-timeline handbook-home-timeline">
         ${homeJourneyTimeline.map(renderHandbookTimelineEntry).join("")}
       </div>
-    </section>
-    <section class="home-tab-panel-block overview-conference-strip">
-      <article class="overview-editorial-block">
-        <span class="editorial-note-label">${state.lang !== "zh" ? "AIB 2026" : "AIB 2026"}</span>
-        <h3>${state.lang !== "zh" ? "AIB in Manchester" : "曼徹斯特這幾天以 AIB 為主"}</h3>
-        <p>${state.lang !== "zh" ? "Both sessions are confirmed. Keep their times and rooms visible." : "兩場發表都已確認。日期、時間和教室都列在下面。"} </p>
-        <div class="meta-row">
-          <div class="meta-pill"><span>${escapeHtml(t(conferenceSessions.competitive.label))}</span><strong>${escapeHtml(t(conferenceSessions.competitive.dateLabel))} · ${escapeHtml(conferenceSessions.competitive.time.replace("-", "–"))} · ${escapeHtml(conferenceSessions.competitive.room.replace(" (AMBS)", ""))}</strong></div>
-          <div class="meta-pill"><span>${escapeHtml(t(conferenceSessions.interactive.label))}</span><strong>${escapeHtml(t(conferenceSessions.interactive.dateLabel))} · ${escapeHtml(conferenceSessions.interactive.time.replace("-", "–"))} · ${escapeHtml(conferenceSessions.interactive.room.replace(" (UP)", ""))}</strong></div>
-        </div>
-      </article>
     </section>
     <section class="home-tab-panel-block">
       ${renderHomeSectionIntro(
@@ -1157,7 +1085,7 @@ function renderItineraryToolkit() {
 
 function renderTimelineTypeBadge(type) {
   const meta = itineraryTypeMeta[type] || itineraryTypeMeta.activity;
-  return `<span class="timeline-type-badge timeline-type-${escapeHtml(type)}">${escapeHtml(meta.icon)} ${escapeHtml(t(meta.label))}</span>`;
+  return `<span class="timeline-type-badge timeline-type-${escapeHtml(type)}">${escapeHtml(t(meta.label))}</span>`;
 }
 
 function renderTimelineDetails(details = {}) {
@@ -1346,6 +1274,13 @@ function renderDayHandbookCard(card) {
         <p class="day-kicker">${escapeHtml(t(frame.kicker || guide.theme))}</p>
         <h2 class="day-title">${escapeHtml(t(frame.title || guide.theme))}</h2>
         <p class="day-description">${escapeHtml(t(guide.intro))}</p>
+      ${frame.image ? `
+        <figure class="day-visual" data-image-frame>
+          <img src="${escapeHtml(frame.image)}" alt="${escapeHtml(t(frame.imageAlt || frame.title || guide.city))}" width="1600" height="900" loading="lazy" decoding="async" data-image-fallback />
+          <div class="day-visual-fallback" role="status">${state.lang !== "zh" ? "Photo unavailable. The itinerary remains available below." : "照片暫時無法顯示，行程內容仍可正常使用。"}</div>
+          ${frame.imageCaption ? `<figcaption class="day-visual-caption">${escapeHtml(t(frame.imageCaption))}</figcaption>` : ""}
+        </figure>
+      ` : ""}
       </header>
       <dl class="day-key-facts">
         ${firstEvent ? `
@@ -1378,13 +1313,6 @@ function renderDayHandbookCard(card) {
           ${(card.timeline || []).map((event, index) => renderTimelineEvent(event, index, guide)).join("")}
         </div>
       </div>
-      ${frame.image ? `
-        <figure class="day-visual" data-image-frame>
-          <img src="${escapeHtml(frame.image)}" alt="${escapeHtml(t(frame.imageAlt || frame.title || guide.city))}" width="1600" height="900" loading="lazy" decoding="async" data-image-fallback />
-          <div class="day-visual-fallback" role="status">${state.lang !== "zh" ? "Photo unavailable. The itinerary remains available below." : "照片暫時無法顯示，行程內容仍可正常使用。"}</div>
-          ${frame.imageCaption ? `<figcaption class="day-visual-caption">${escapeHtml(t(frame.imageCaption))}</figcaption>` : ""}
-        </figure>
-      ` : ""}
       <div class="day-support-grid">
         ${renderDayEssentials(card.essentials)}
         ${renderDaySafety(card.safety)}
@@ -1461,6 +1389,11 @@ function renderHomeHotelsPanel() {
 function renderHomeLinksPanel() {
   const linkGroups = [
     {
+      title: state.lang === "zh" ? "手冊索引" : "Handbook",
+      items: pages.filter(page => ["shopping", "souvenirs", "documents", "itinerary"].includes(page.id))
+        .map(page => [t(page.label), page.href])
+    },
+    {
       title: state.lang !== "zh" ? "Conference and flights" : "會議與機票",
       items: [
         ["AIB 2026 website", getPublicLink("AIB 2026 website")],
@@ -1494,8 +1427,8 @@ function renderHomeLinksPanel() {
     <section class="home-tab-panel-block">
       ${renderHomeSectionIntro(
         state.lang !== "zh" ? "Links" : "連結",
-        state.lang !== "zh" ? "Conference, hotel, train, and map links." : "會議、飯店、火車與地圖連結。",
-        state.lang !== "zh" ? "Official pages and saved route maps only." : "只列官方網站與已存的路線地圖。"
+        state.lang !== "zh" ? "Conference, hotel, train, and map links." : "官網與地圖",
+        state.lang !== "zh" ? "Official pages and saved route maps only." : "購物筆記、報帳文件和各站官網。"
       )}
       <div class="link-ledger">
         ${linkGroups.map((group) => `
@@ -1519,7 +1452,7 @@ function renderHomeFlightsPanel() {
     <section class="home-tab-panel-block">
       ${renderHomeSectionIntro(
         state.lang !== "zh" ? "Transport" : "交通",
-        state.lang !== "zh" ? "Flights and rail, in travel order." : "飛機與火車，照日期排好。",
+        state.lang !== "zh" ? "Flights and rail, in travel order." : "航班與跨城火車",
         state.lang !== "zh" ? "The international flights are confirmed. Eurostar still needs to be booked." : "國際航班已確認；Eurostar 還沒訂。"
       )}
       <div class="route-ledger">
@@ -1562,19 +1495,85 @@ function renderHomeInfoPanel() {
     <section class="home-tab-panel-block">
       ${renderHomeSectionIntro(
         state.lang !== "zh" ? "Conference" : "會議",
-        state.lang !== "zh" ? "Both presentations, venue routes, and what to bring." : "兩場發表、會場路線與要帶的資料。",
+        state.lang !== "zh" ? "Both presentations, venue routes, and what to bring." : "AIB 2026 Manchester",
         state.lang !== "zh" ? "Keep the presentation days clear and leave the hotel early." : "發表當天不排遠的行程，從飯店提早出門。"
       )}
       <div class="info-ledger">
         <section class="info-ledger-block">
           <span class="section-label">${state.lang !== "zh" ? "Conference overview" : "AIB 會議"}</span>
-          <h3>${state.lang !== "zh" ? "Two confirmed presentations in Manchester" : "曼徹斯特兩場發表已確認"}</h3>
+          <h3>${state.lang !== "zh" ? "Two confirmed presentations in Manchester" : "兩場發表已確認"}</h3>
           <p>${state.lang !== "zh" ? `${conferenceSessionSentence("competitive", "en")} ${conferenceSessionSentence("interactive", "en")}` : `${conferenceSessionSentence("competitive", "zh")} ${conferenceSessionSentence("interactive", "zh")}`} </p>
         </section>
         <section class="info-ledger-block">
           <span class="section-label">${state.lang !== "zh" ? "Venue route" : "會場路線"}</span>
           <p>${state.lang !== "zh" ? "Both sessions are walkable from INNSiDE. On 1 July, keep 12-15 minutes for AMBS; on 3 July, keep 15-18 minutes for University Place and leave a bit earlier." : "兩場都能從 INNSiDE 直接走去。7/1 去 AMBS 抓 12–15 分鐘；7/3 去 University Place 抓 15–18 分鐘，這天再早一點出門。"} </p>
         </section>
+      </div>
+      <a class="text-link-button" href="./conference.html">${state.lang !== "zh" ? "Open the full conference page" : "查看完整會議頁"}</a>
+    </section>
+  `;
+}
+
+function renderHomeBudgetPanel() {
+  return `
+    <section class="home-tab-panel-block">
+      ${renderHomeSectionIntro(
+        state.lang !== "zh" ? "Budget" : "預算",
+        state.lang !== "zh" ? "Claims and self-funded costs." : "可報帳與自費分開記。",
+        state.lang !== "zh" ? "Use this page to check amounts and payment records." : "Eurostar 和還沒買的門票不計入小計。"
+      )}
+      <div class="budget-ledger">
+        <div class="budget-ledger-block">
+          <span class="section-label">${state.lang !== "zh" ? "Funding" : "可報帳"}</span>
+          <div class="budget-ledger-rows">
+            ${tripData.expenses.map((row) => `
+              <div class="budget-ledger-row">
+                <strong>${escapeHtml(t(row.item))}</strong>
+                <span>${escapeHtml(budgetAmount(row))}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+        <div class="budget-ledger-block">
+          <span class="section-label">${state.lang !== "zh" ? "Self-funded" : "自費"}</span>
+          <div class="budget-ledger-rows">
+            ${tripData.selfFundedExpenses.map((row) => `
+              <div class="budget-ledger-row">
+                <strong>${escapeHtml(t(row.item))}</strong>
+                <span>${escapeHtml(budgetAmount(row))}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      </div>
+      <a class="text-link-button" href="./budget.html">${state.lang !== "zh" ? "Open the full budget page" : "查看完整預算頁"}</a>
+    </section>
+  `;
+}
+
+function renderHomeVisaPanel() {
+  return `
+    <section class="home-tab-panel-block">
+      ${renderHomeSectionIntro(
+        state.lang !== "zh" ? "Visa and entry" : "簽證與入境",
+        state.lang !== "zh" ? "Entry documents, insurance, customs, and tax refund." : "入境文件、保險、海關與退稅。",
+        state.lang !== "zh" ? "Frankfurt on 30 June, then Manchester that evening. Eurostar to Paris on 7 July." : "6/30 在法蘭克福入境德國，傍晚飛英國。7/7 搭 Eurostar 到巴黎。"
+      )}
+      <div class="visa-ledger">
+        <article class="visa-ledger-entry">
+          <h3>${state.lang !== "zh" ? "United Kingdom" : "英國"}</h3>
+          <p>${state.lang !== "zh" ? "Keep passport, ETA, conference letter, return flight, and the first hotel booking ready offline." : "護照、ETA 核准紀錄、會議邀請函、回程機票和第一段住宿資料，建議都留一份離線版本。"} </p>
+        </article>
+        <article class="visa-ledger-entry">
+          <h3>${state.lang !== "zh" ? "France / Schengen" : "法國／申根"}</h3>
+          <p>${state.lang !== "zh" ? "ETIAS is not required for this July 2026 Paris stay; the EU says it will begin in the final quarter of 2026. Store the hotel, Eurostar, and onward ticket files in the same offline folder." : "這趟 2026 年 7 月的巴黎行程不需要 ETIAS；歐盟預計 2026 年第 4 季才啟用。住宿、Eurostar 與回程票券存進同一個離線資料夾。"} </p>
+        </article>
+        <article class="visa-ledger-entry">
+          <h3>${state.lang !== "zh" ? "Customs, tax, and insurance" : "海關、退稅與保險"}</h3>
+          <p>${state.lang !== "zh" ? "Keep the bigger shopping receipts from Paris. If you are claiming tax back, ask for the détaxe form in the shop and do the CDG validation before you check your bags. The Chubb confirmation email and premium PDF should also stay offline with the claim contact details." : "如果巴黎有比較大筆的購物，收據先留好，也記得在店裡拿 détaxe / tax free 表單。7/11 到 CDG 先辦退稅驗證，再去托運行李；安達產險的確認信、保費 PDF 和理賠聯絡資訊也一起離線存好。"} </p>
+        </article>
+      </div>
+      <div class="info-ledger">
         <section class="info-ledger-block">
           <span class="section-label">${state.lang !== "zh" ? "Transport notes" : "交通提醒"}</span>
           <p>${state.lang !== "zh" ? "There is time to leave the airport in Frankfurt. The Heathrow connection is only 1 hour 55 minutes. Take the train to London on 4 July and Eurostar to Paris on 7 July." : "法蘭克福轉機時間足夠進市區；希斯洛轉機只有 1 小時 55 分。7/4 搭火車去倫敦，7/7 搭 Eurostar 去巴黎。"} </p>
@@ -1596,70 +1595,7 @@ function renderHomeInfoPanel() {
           <p>${state.lang !== "zh" ? "On 11 July, reach Terminal 2E around 09:00 if you need tax-refund validation, or around 09:30 if you do not." : "7/11 若要辦退稅，09:00 左右抵達 Terminal 2E；不辦退稅則抓 09:30 左右。"} </p>
         </section>
       </div>
-      <a class="text-link-button" href="./conference.html">${state.lang !== "zh" ? "Open the full conference page" : "查看完整會議頁"}</a>
-    </section>
-  `;
-}
-
-function renderHomeBudgetPanel() {
-  return `
-    <section class="home-tab-panel-block">
-      ${renderHomeSectionIntro(
-        state.lang !== "zh" ? "Budget" : "預算",
-        state.lang !== "zh" ? "Claims and self-funded costs." : "可報帳與自費分開記。",
-        state.lang !== "zh" ? "Use this page to check amounts and payment records." : "這頁用來核對金額與付款紀錄。"
-      )}
-      <div class="budget-ledger">
-        <div class="budget-ledger-block">
-          <span class="section-label">${state.lang !== "zh" ? "Funding" : "可報帳"}</span>
-          <div class="budget-ledger-rows">
-            ${tripData.expenses.map((row) => `
-              <div class="budget-ledger-row">
-                <strong>${escapeHtml(t(row.item))}</strong>
-                <span>${escapeHtml(budgetAmount(row))}</span>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-        <div class="budget-ledger-block">
-          <span class="section-label">${state.lang !== "zh" ? "Self-funded" : "自費"}</span>
-          <div class="budget-ledger-rows">
-            ${tripData.selfFundedExpenses.slice(0, 6).map((row) => `
-              <div class="budget-ledger-row">
-                <strong>${escapeHtml(t(row.item))}</strong>
-                <span>${escapeHtml(budgetAmount(row))}</span>
-              </div>
-            `).join("")}
-          </div>
-        </div>
-      </div>
-      <a class="text-link-button" href="./budget.html">${state.lang !== "zh" ? "Open the full budget page" : "查看完整預算頁"}</a>
-    </section>
-  `;
-}
-
-function renderHomeVisaPanel() {
-  return `
-    <section class="home-tab-panel-block">
-      ${renderHomeSectionIntro(
-        state.lang !== "zh" ? "Visa and entry" : "簽證與入境",
-        state.lang !== "zh" ? "Entry documents, insurance, customs, and tax refund." : "入境文件、保險、海關與退稅。",
-        state.lang !== "zh" ? "The trip enters the UK first and France later by Eurostar." : "先入境英國，7/7 再搭 Eurostar 進法國。"
-      )}
-      <div class="visa-ledger">
-        <article class="visa-ledger-entry">
-          <h3>${state.lang !== "zh" ? "United Kingdom" : "英國"}</h3>
-          <p>${state.lang !== "zh" ? "Keep passport, ETA, conference letter, return flight, and the first hotel booking ready offline." : "護照、ETA 核准紀錄、會議邀請函、回程機票和第一段住宿資料，建議都留一份離線版本。"} </p>
-        </article>
-        <article class="visa-ledger-entry">
-          <h3>${state.lang !== "zh" ? "France / Schengen" : "法國／申根"}</h3>
-          <p>${state.lang !== "zh" ? "ETIAS is not required for this July 2026 Paris stay; the EU says it will begin in the final quarter of 2026. Store the hotel, Eurostar, and onward ticket files in the same offline folder." : "這趟 2026 年 7 月的巴黎行程不需要 ETIAS；歐盟預計 2026 年第 4 季才啟用。住宿、Eurostar 與回程票券存進同一個離線資料夾。"} </p>
-        </article>
-        <article class="visa-ledger-entry">
-          <h3>${state.lang !== "zh" ? "Customs, tax, and insurance" : "海關、退稅與保險"}</h3>
-          <p>${state.lang !== "zh" ? "Keep the bigger shopping receipts from Paris. If you are claiming tax back, ask for the détaxe form in the shop and do the CDG validation before you check your bags. The Chubb confirmation email and premium PDF should also stay offline with the claim contact details." : "如果巴黎有比較大筆的購物，收據先留好，也記得在店裡拿 détaxe / tax free 表單。7/11 到 CDG 先辦退稅驗證，再去托運行李；安達產險的確認信、保費 PDF 和理賠聯絡資訊也一起離線存好。"} </p>
-        </article>
-      </div>
+      <a class="text-link-button" href="./reminders.html">${state.lang === "zh" ? "行李與文件" : "Packing notes"}</a>
       <a class="text-link-button" href="./first-time.html">${state.lang !== "zh" ? "Open the travel notes page" : "查看德英法提醒"}</a>
     </section>
   `;
@@ -1676,8 +1612,8 @@ function renderHome() {
         <section class="home-tab-panel-block">
           ${renderHomeSectionIntro(
             state.lang !== "zh" ? "Itinerary" : "行程",
-            state.lang !== "zh" ? "Depart Taipei on 29 June and return on 12 July." : "6/29 從台北出發，7/12 回到台灣。",
-            state.lang !== "zh" ? "Each card lists that day's times, addresses, tickets, and what to carry." : "每張卡都有當天的時間、地址、票券和要帶的東西。"
+            state.lang !== "zh" ? "Depart Taipei on 29 June and return on 12 July." : "6/29 至 7/12",
+            state.lang !== "zh" ? "Each card lists that day's times, addresses, tickets, and what to carry." : "航班起降時間以當地時間為準。"
           )}
           ${renderItineraryToolkit()}
           ${renderPrintableItinerarySummary()}
@@ -1797,7 +1733,6 @@ function renderConference() {
       { label: { zh: "論文", en: "Papers" }, value: { zh: "Competitive + Interactive", en: "Competitive + Interactive" } }
     ]
   }, `
-    ${renderQuickNav("conference")}
     <section class="section compact-section" id="accepted">
       ${sectionHeading(
         state.lang !== "zh" ? "Conference Overview" : "會議總覽",
@@ -2104,7 +2039,6 @@ function renderFlights() {
       { label: { zh: "票價", en: "Flight total" }, value: money.flight }
     ]
   }, `
-    ${renderQuickNav("flights")}
     <section class="section compact-section" id="overview">
       ${sectionHeading(state.lang !== "zh" ? "Flight Overview" : "航班總覽", state.lang !== "zh" ? "Five segments from Taipei and back" : "五段航班", state.lang !== "zh" ? "The China Airlines ticket contains four segments; AF1068 was purchased separately." : "華航主票含 CI 0061、LH 0946、BA 1371、CI 0082；AF1068 另外購買。")}
       <div class="summary-grid three desktop-flight-grid">
@@ -2289,7 +2223,6 @@ function renderStay() {
       { label: { zh: "回程前一晚", en: "Departure eve" }, value: { zh: "Novotel CDG", en: "Novotel CDG" } }
     ]
   }, `
-    ${renderQuickNav("stay")}
     <section class="section compact-section" id="overview">
       <article class="section-card">
         <div class="section-label">${state.lang !== "zh" ? "Accommodation overview" : "住宿總覽"}</div>
@@ -2461,7 +2394,7 @@ function renderItinerary() {
       <article class="section-card handbook-itinerary-card">
         <div class="section-label">${state.lang !== "zh" ? "Itinerary" : "每日旅程"}</div>
         <h2>${state.lang !== "zh" ? "Daily times, places, and transport" : "每日時間、地點與交通"}</h2>
-        <p class="lead">${state.lang !== "zh" ? "Each card lists the hotel, transfers, addresses, and what to carry that day." : "每張卡列出住宿、移動、地址和當天要帶的東西。"} </p>
+        <p class="lead">${state.lang !== "zh" ? "Each card lists the hotel, transfers, addresses, and what to carry that day." : "去程和回程各跨兩天，航班時間都按當地時間。"} </p>
         ${renderItineraryToolkit()}
         ${renderPrintableItinerarySummary()}
         <div class="day-card-stack">
@@ -2492,8 +2425,8 @@ function renderItinerary() {
           <article class="ticket-card">
             <div class="ticket-card-head"><span>${escapeHtml(item.day)}</span>${statusChip(item.status)}</div>
             <h3>${escapeHtml(item.attraction)}</h3>
-            <strong>${escapeHtml(item.fee)}</strong>
-            <p>${escapeHtml(item.estimate)}</p>
+            <strong>${escapeHtml(t(item.fee))}</strong>
+            <p>${escapeHtml(t(item.estimate))}</p>
             <small>${escapeHtml(t(item.note))}</small>
             ${externalLink(item.source, state.lang !== "zh" ? "Official source" : "官方來源")}
           </article>
@@ -2815,7 +2748,6 @@ function renderBudget() {
       { label: { zh: "住宿", en: "Hotel" }, value: money.hotel }
     ]
   }, `
-    ${renderQuickNav("budget")}
     <section class="section compact-section" id="expenses">
       ${sectionHeading(
         state.lang !== "zh" ? "Funding & Expense Notes" : "費用與票券整理",
@@ -2859,7 +2791,7 @@ function renderBudget() {
       <div class="summary-grid three">
         <article class="summary-card">${statusChip("self")}<h3>${state.lang !== "zh" ? "Hotel per person" : "住宿一人總額"}</h3><strong>${selectedTotals.hotelPerson}</strong><p>${state.lang !== "zh" ? "INNSiDE Manchester, 5 nights, half of the two-person room total." : "INNSiDE Manchester 5 晚，兩人房價的一半。"}</p></article>
         <article class="summary-card">${statusChip("self")}<h3>${state.lang !== "zh" ? "Per person / night" : "一人一晚"}</h3><strong>${selectedTotals.hotelPersonNight}</strong><p>${state.lang !== "zh" ? "Average personal room share per night." : "平均每晚的個人住宿分攤。"}</p></article>
-        <article class="summary-card">${statusChip("self")}<h3>${state.lang !== "zh" ? "Known personal self-funded" : "目前個人已知自費"}</h3><strong>${selectedTotals.personalSelf}</strong><p>${state.lang !== "zh" ? "This line still only tracks the Manchester room share plus half of the visitor charge. London, Paris, and CDG stays remain in the overall self-funded total above." : "這一格目前只先算曼徹斯特住宿個人分攤和旅遊稅一半；倫敦、巴黎和 CDG 的住宿都先放在上面的整體自費小計。"} </p></article>
+        <article class="summary-card">${statusChip("self")}<h3>${state.lang !== "zh" ? "Known personal self-funded" : "目前個人已知自費"}</h3><strong>${selectedTotals.personalSelf}</strong><p>${state.lang !== "zh" ? "This line still only tracks the Manchester room share plus half of the visitor charge. London, Paris, and CDG stays remain in the overall self-funded total above." : "只算 INNSiDE 房費和旅遊稅的一半。倫敦、巴黎和機場住宿另計。"} </p></article>
       </div>
     </section>
     <section class="section compact-section" id="proofs">
@@ -3055,7 +2987,11 @@ function restoreStaticFallbackMarkup() {
 
   if (headerSlot && staticFallbackMarkup.header !== null) headerSlot.innerHTML = staticFallbackMarkup.header;
   if (tabsSlot && staticFallbackMarkup.tabs !== null) tabsSlot.innerHTML = staticFallbackMarkup.tabs;
-  if (heroSlot && staticFallbackMarkup.hero !== null) heroSlot.innerHTML = staticFallbackMarkup.hero;
+  if (heroSlot && staticFallbackMarkup.hero !== null) {
+    heroSlot.innerHTML = staticFallbackMarkup.hero;
+    const cover = heroSlot.closest(".home-cover");
+    if (cover) cover.hidden = false;
+  }
   if (contentSlot && staticFallbackMarkup.content !== null) contentSlot.innerHTML = staticFallbackMarkup.content;
   if (footerSlot && staticFallbackMarkup.footer !== null) footerSlot.innerHTML = staticFallbackMarkup.footer;
 }
@@ -3175,10 +3111,11 @@ function wireHomeTabs() {
   const tabJumps = queryAll("[data-home-tab-jump]");
   if (!tabs.length || !panels.length) return;
 
-  const shouldAutoScrollPanels = () => window.matchMedia("(max-width: 820px)").matches;
 
   const setActive = (id, updateHash = true, scrollIntoPanels = true) => {
     const nextId = HOME_TAB_IDS.has(id) ? id : HOME_DEFAULT_TAB;
+    const cover = document.querySelector(".home-cover");
+    if (cover) cover.hidden = nextId !== HOME_DEFAULT_TAB;
     tabs.forEach((tab) => {
       const active = tab.dataset.homeTab === nextId;
       tab.classList.toggle("active", active);
@@ -3186,9 +3123,7 @@ function wireHomeTabs() {
       tab.tabIndex = active ? 0 : -1;
       if (active) {
         tab.setAttribute("aria-current", "page");
-        if (shouldAutoScrollPanels()) {
-          tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-        }
+        centerNavItem(tab, tab.closest(".handbook-tabs-shell"));
       } else {
         tab.removeAttribute("aria-current");
       }
@@ -3202,10 +3137,8 @@ function wireHomeTabs() {
     if (updateHash) {
       history.replaceState(null, "", `#${nextId}`);
     }
-    if (scrollIntoPanels && shouldAutoScrollPanels()) {
-      const homePanels = document.querySelector(".home-tab-panels");
-      if (homePanels) homePanels.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    if (scrollIntoPanels) window.scrollTo({ top: 0, behavior: "instant" });
+    updateProgress();
   };
 
   tabs.forEach((tab) => {
@@ -3238,7 +3171,10 @@ function wireHomeTabs() {
 
   const syncFromHash = () => {
     const hash = hashValue(window.location.hash);
-    setActive(HOME_TAB_IDS.has(hash) ? hash : HOME_DEFAULT_TAB, false, false);
+    const day = itineraryDayLookup.has(hash) && document.getElementById(hash);
+    setActive(day ? "itinerary" : hash, false, false);
+    if (HOME_TAB_IDS.has(hash)) window.scrollTo({ top: 0, behavior: "instant" });
+    if (day) day.scrollIntoView({ block: "start", behavior: "instant" });
   };
 
   syncFromHash();
@@ -3383,7 +3319,7 @@ function wireDayGuideNav() {
     .filter(Boolean);
 
   const hashId = hashValue(window.location.hash);
-  if (hashId && document.getElementById(hashId)) setActive(hashId);
+  if (itineraryDayLookup.has(hashId)) setActive(hashId);
   else if (sections[0] && sections[0].id) setActive(sections[0].id);
 
   const observer = observeMostVisibleSection(sections, setActive, {
@@ -3447,7 +3383,7 @@ document.addEventListener("click", (event) => {
   if (event.defaultPrevented) return;
   const link = event.target.closest('a[href^="#"]');
   if (!link || link.matches("[data-home-tab], [data-home-tab-jump]")) return;
-  const target = document.querySelector(link.getAttribute("href"));
+  const target = document.getElementById(hashValue(link.getAttribute("href")));
   if (!target) return;
   event.preventDefault();
   if (target instanceof HTMLDetailsElement) target.open = true;

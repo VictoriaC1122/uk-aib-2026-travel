@@ -117,12 +117,12 @@ const tripData = {
     itinerary: {
       kicker: { zh: "每日行程", en: "Itinerary" },
       title: { zh: "每天怎麼走", en: "Day-by-Day Plan" },
-      lead: { zh: "一天一張卡，直接看交通、地點、住宿和當天要帶的東西。", en: "One card per day with transport, stops, hotel, and what to carry." }
+      lead: { zh: "6/29 晚上從桃園出發，7/12 傍晚回台灣。", en: "One card per day with transport, stops, hotel, and what to carry." }
     },
     shopping: {
       kicker: { zh: "英國購物", en: "Shopping" },
       title: { zh: "英國購物清單", en: "UK Shopping List" },
-      lead: { zh: "茶葉、餅乾、果醬、超市零食和藥妝，按類別記在這頁。", en: "Tea, biscuits, preserves, supermarket snacks, and pharmacy items, grouped by category." }
+      lead: { zh: "茶葉和餅乾在倫敦買。巴黎留點行李空間給果醬和藥妝。", en: "Tea, biscuits, preserves, supermarket snacks, and pharmacy items, grouped by category." }
     },
     souvenirs: {
       kicker: { zh: "伴手禮整理", en: "Souvenirs" },
@@ -908,7 +908,7 @@ const dashboardData = {
     }
   ],
   conferenceTimeline: [
-    { date: "6/29", title: { zh: "抵達曼徹斯特", en: "Arrive in Manchester" }, note: { zh: "辦入住後確認兩個會場的步行路線。", en: "Check in, then confirm the walking routes to both venues." } },
+    { date: "6/30", title: { zh: "抵達曼徹斯特", en: "Arrive in Manchester" }, note: { zh: "辦入住後確認兩個會場的步行路線。", en: "Check in, then confirm the walking routes to both venues." } },
     { date: "6/30", title: { zh: "開幕日", en: "Opening day" }, note: { zh: "會前活動、開幕與 reception。", en: "Pre-conference events, opening, and reception." } },
     { date: "7/1 - 7/3", title: { zh: "主會議", en: "Main conference" }, note: { zh: "照議程跑場次；每天回飯店前收好名片和收據。", en: "Follow the session schedule and put away cards and receipts before returning to the hotel each day." } },
     {
@@ -1025,30 +1025,30 @@ const parisMustDoItems = [
     }
   },
   {
+    area: { zh: "7/7–7/9 晚上", en: "7–9 Jul evenings" },
+    title: { zh: "Pullman 陽台看鐵塔", en: "The Pullman balcony tower view" },
+    tags: [{ zh: "住宿", en: "Stay" }, { zh: "夜晚", en: "Night" }],
+    body: {
+      zh: "訂的是高樓層鐵塔景陽台房。晚上不想再出門，就買點吃的回房間看亮燈。",
+      en: "The booking is for a high-floor balcony room with a tower view. On quiet evenings, bring food back and watch the lights from the room."
+    }
+  },
+  {
     area: { zh: "7/8 上午", en: "8 Jul morning" },
     title: { zh: "羅浮宮", en: "The Louvre" },
     tags: [{ zh: "藝術", en: "Art" }, { zh: "館藏", en: "Collection" }],
     body: {
-      zh: "早上進羅浮宮，先選好最想看的館藏。館很大，不用試著一次看完。",
+      zh: "早上先看勝利女神、蒙娜麗莎和米洛的維納斯。還有時間再逛拿破崙三世套房。",
       en: "Visit the Louvre in the morning and choose the collections in advance. The museum is too large to cover in one visit."
     }
   },
   {
-    area: { zh: "7/8 下午", en: "8 Jul afternoon" },
-    title: { zh: "老佛爺百貨頂樓", en: "Galeries Lafayette rooftop" },
-    tags: [{ zh: "視角", en: "View" }, { zh: "拍照", en: "Photos" }],
+    area: { zh: "7/9 早上", en: "9 Jul morning" },
+    title: { zh: "凱旋門", en: "Arc de Triomphe" },
+    tags: [{ zh: "地標", en: "Landmark" }, { zh: "登頂", en: "Rooftop" }],
     body: {
-      zh: "逛完歌劇院周邊再上頂樓。這裡免費，停半小時看屋頂和市景即可。",
-      en: "Go up after walking around the Opéra area. Entry is free, and half an hour is enough for the rooftops and city view."
-    }
-  },
-  {
-    area: { zh: "7/9 上午", en: "9 Jul morning" },
-    title: { zh: "Avenue Montaigne 精品街", en: "Avenue Montaigne" },
-    tags: [{ zh: "精品", en: "Luxury" }, { zh: "街景", en: "Street" }],
-    body: {
-      zh: "精品集中，想看的店先列好。沒有要進店就沿街走，不必花一整天。",
-      en: "The boutiques are concentrated here. List the stores you want; if you are only looking, the avenue does not need a full day."
+      zh: "和香榭麗舍排同一天。要登頂就先買票，單看外觀則不用留太久。",
+      en: "Put it on the same day as the Champs-Elysees. Book ahead if going to the top; the exterior alone does not need much time."
     }
   },
   {
@@ -1061,21 +1061,21 @@ const parisMustDoItems = [
     }
   },
   {
-    area: { zh: "7/9 下午", en: "9 Jul afternoon" },
-    title: { zh: "凱旋門", en: "Arc de Triomphe" },
-    tags: [{ zh: "地標", en: "Landmark" }, { zh: "登頂", en: "Rooftop" }],
+    area: { zh: "7/9 午後", en: "9 Jul afternoon" },
+    title: { zh: "Avenue Montaigne 精品街", en: "Avenue Montaigne" },
+    tags: [{ zh: "精品", en: "Luxury" }, { zh: "街景", en: "Street" }],
     body: {
-      zh: "和香榭麗舍排同一天。要登頂就先買票，單看外觀則不用留太久。",
-      en: "Put it on the same day as the Champs-Elysees. Book ahead if going to the top; the exterior alone does not need much time."
+      zh: "從香榭麗舍轉進蒙田大道。想看 Dior 和 Chanel，其他店就看路上有沒有喜歡的。",
+      en: "The boutiques are concentrated here. List the stores you want; if you are only looking, the avenue does not need a full day."
     }
   },
   {
-    area: { zh: "7/8 或 7/9", en: "8 or 9 Jul" },
+    area: { zh: "7/9 傍晚", en: "9 Jul evening" },
     title: { zh: "Place Vendôme", en: "Place Vendôme" },
     tags: [{ zh: "珠寶", en: "Jewelry" }, { zh: "街角", en: "Corner" }],
     body: {
-      zh: "從羅浮宮往歌劇院走時繞進去。拍照、看珠寶店櫥窗，停留不用超過半小時。",
-      en: "Detour here while walking from the Louvre toward the Opéra. Allow no more than half an hour for photos and jewellery windows."
+      zh: "逛完蒙田大道再去凡登廣場。留半小時看珠寶櫥窗、拍幾張照。",
+      en: "Stop here after Avenue Montaigne. Allow no more than half an hour for photos and jewellery windows."
     }
   },
   {
@@ -1097,12 +1097,12 @@ const parisMustDoItems = [
     }
   },
   {
-    area: { zh: "7/7–7/10 夜晚", en: "7-10 Jul nights" },
-    title: { zh: "Pullman 陽台看鐵塔", en: "The Pullman balcony tower view" },
-    tags: [{ zh: "住宿", en: "Stay" }, { zh: "夜晚", en: "Night" }],
+    area: { zh: "7/10 下午", en: "10 Jul afternoon" },
+    title: { zh: "老佛爺百貨頂樓", en: "Galeries Lafayette rooftop" },
+    tags: [{ zh: "視角", en: "View" }, { zh: "拍照", en: "Photos" }],
     body: {
-      zh: "訂的是高樓層鐵塔景陽台房。晚上不想再出門，就買點吃的回房間看亮燈。",
-      en: "The booking is for a high-floor balcony room with a tower view. On quiet evenings, bring food back and watch the lights from the room."
+      zh: "逛完歌劇院周邊再上頂樓。這裡免費，停半小時看屋頂和市景即可。",
+      en: "Go up after walking around the Opéra area. Entry is free, and half an hour is enough for the rooftops and city view."
     }
   }
 ];
@@ -1427,12 +1427,12 @@ const budgetLine = (labelZh, labelEn, valueZh, valueEn = valueZh) => ({
 
 const itineraryQuickJump = [
   { id: "all", label: localize("全部", "All"), target: "day-1" },
-  { id: "flights", label: localize("Flights", "Flights"), target: "day-1" },
+  { id: "flights", label: localize("航班", "Flights"), target: "day-1" },
   { id: "aib", label: localize("AIB", "AIB"), target: "day-2" },
-  { id: "manchester", label: localize("Manchester", "Manchester"), target: "day-2" },
-  { id: "london", label: localize("London", "London"), target: "day-5" },
-  { id: "paris", label: localize("Paris", "Paris"), target: "day-8" },
-  { id: "airport", label: localize("Airport", "Airport"), target: "day-11" }
+  { id: "manchester", label: localize("曼徹斯特", "Manchester"), target: "day-2" },
+  { id: "london", label: localize("倫敦", "London"), target: "day-5" },
+  { id: "paris", label: localize("巴黎", "Paris"), target: "day-8" },
+  { id: "airport", label: localize("機場", "Airport"), target: "day-11" }
 ];
 
 const itineraryDayCards = [
@@ -1444,7 +1444,7 @@ const itineraryDayCards = [
     stay: localize("INNSiDE Manchester", "INNSiDE Manchester"),
     primaryTransport: localize("CI 0061 · LH 0946 · FRA rail", "CI 0061 · LH 0946 · FRA rail"),
     progressCity: localize("法蘭克福轉機段", "Frankfurt layover"),
-    nextMove: localize("下一段會進 AIB 會議日", "Next up: AIB conference days"),
+    nextMove: localize("7/1 下午到 AMBS 發表", "Next up: AIB conference days"),
     categories: ["all", "flights", "airport"],
     essentials: [
       localize("護照"),
@@ -1502,7 +1502,7 @@ const itineraryDayCards = [
         details: {
           address: localize("Frankfurt Airport Terminal 1", "Frankfurt Airport Terminal 1"),
           mapQuery: "Frankfurt Airport Terminal 1",
-          duration: localize("航程約 50 分鐘。", "Flight time about 50 minutes."),
+          duration: localize("兩地時間差一小時，航程約 1 小時 50 分。", "Scheduled flight time: 1 hour 50 minutes."),
           note: localize("13:30 前回到 T1，重新過安檢並確認登機門。", "Return to Terminal 1 before 13:30, clear security, and confirm the gate."),
           documents: localize("Lufthansa 登機證", "Lufthansa boarding pass")
         }
